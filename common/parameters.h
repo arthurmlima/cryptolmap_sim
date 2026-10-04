@@ -38,6 +38,11 @@
 #define DIFF_IC_DELTA 0.0
 #endif
 
+// Perturbation added to the permutation initial condition x0' (same use).
+#ifndef PERM_IC_DELTA
+#define PERM_IC_DELTA 0.0
+#endif
+
 #define MOD std::modf
 #define NORM 1.0
 #define NORM_2 2.0

@@ -66,7 +66,7 @@ int main (int argc, char **argv)
         m2 += h;
     }
 
-    m1 = m1/(16.0  * 1000.0)+0.1;                  // x0'  = y0'  = 0.1 + hash_1 (Step 5)
+    m1 = m1/(16.0  * 1000.0)+0.1+PERM_IC_DELTA;    // x0'  = y0'  = 0.1 + hash_1 (Step 5)
     m2 = m2/(16.0  * 1000.0)+0.3+DIFF_IC_DELTA;    // x0'' = y0'' = 0.3 + hash_2 (Step 11)
 
 #ifdef DEBUG

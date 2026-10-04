@@ -18,10 +18,6 @@ tables and figures:
 python3 analysis/run_all.py          # ~7 min on 24 cores
 ```
 
-The comparison of these results with the manuscript is in
-[docs/paper_vs_implementation.md](https://github.com/arthurmlima/cryptolmap/blob/main/docs/paper_vs_implementation.md)
-of the superproject.
-
 ## Note on y^2
 
 The second interval extension `mu*y - mu*y^2` computes y^2 as the IEEE-754
@@ -40,8 +36,10 @@ common/build_reference.sh   builds it (g++ + Crypto++), manuscript parameters
 common/cryptolmap_encrypt.m MATLAB: encrypt with the 'reference' or 'board' model
 common/cryptolmap_decrypt.m MATLAB: inverse permutation + XOR
 board_exact/                bit-exact board model (PL + PS), see below
-analysis/                   Python pipeline: run_all.py, metrics, figures, NIST wrapper
-results/                    output of analysis/run_all.py (tables, figures, images)
+board_exact/timing/         Cortex-A53 timing estimate of the ARM part (QEMU plugin, llvm-mca)
+analysis/                   Python pipeline: run_all.py, metrics, figures, NIST wrapper;
+                            dynamics.py, keyspace.py, throughput.py (see below)
+results/                    output of the analysis scripts (tables, figures, images, timing/)
 Entropy_histogram_correlation/, Differential_analysis/, Sensitivity_analysis/,
 Noise/, Information_loss/, NIST/   the MATLAB test scripts (main.m in each folder)
 Dynamical_analysis/         bifurcation diagram, Lyapunov exponent, return maps (MATLAB)
@@ -104,6 +102,43 @@ For each model, `results/<model>/` receives:
 `results/figures/` holds the figures. All random choices are seeded; two runs
 give identical files.
 
+## Further analyses
+
+```bash
+python3 analysis/dynamics.py     # Section 2: Eq. (1) example, Table 1 (Lyapunov exponents), Figs. 1-4, Eqs. (4)-(5)
+python3 analysis/keyspace.py     # Table 3 (SHA-256), key space, 1-ulp key sensitivity, plaintext attacks (~3 min)
+```
+
+| output | content |
+|---|---|
+| `results/dynamics.json`, `results/figures/dynamics_*.png` | Lyapunov exponents next to Table 1, return maps, bifurcation diagrams, Lyapunov spectra, the fixed point 299/399 of Eqs. (4)-(5) |
+| `results/keyspace.json`, `results/figures/keyspace_cipher_only.png` | SHA-256 of the six images vs Table 3; distribution of the hash sums S1, S2 (4,081 values); Diff for x0', x0'' -/+ 1 ulp; a one-pixel change of Airplane with the same S1, S2; keystream recovery from a chosen constant image; recovery of Airplane from its cipher image with the implemented offsets c1 = 0.1, c2 = 0.3 |
+
+`keyspace.py` builds the reference model with `-DPERM_IC_DELTA=` /
+`-DDIFF_IC_DELTA=` (perturbation of x0' / x0'', 0 by default).
+
+## Throughput (ARM timing estimate)
+
+```bash
+board_exact/scripts/get_timing_tools.sh           # QEMU 9.2 with plugins + llvm-mca 18 into .tools/ (once, ~10 min)
+board_exact/scripts/ps_timing.sh plane            # one image -> results/timing/plane/{profile.txt,a53.json}
+PS_OPT=-O2 board_exact/scripts/ps_timing.sh plane results/timing_O2   # what-if: ARM code at -O2
+python3 analysis/throughput.py                    # system throughput -> results/throughput.{md,csv}
+```
+
+`ps_timing.sh` runs `board_exact/timing/ps_timing.cpp` (the work of
+`helloworld.cpp` between its timer marks, with the board's `encrypto.cpp`,
+compiler, `-O0` and newlib) under QEMU with the plugin
+`board_exact/timing/ps_profile.c`. The plugin counts instructions per timer
+phase, conditional branches with a gshare predictor, and data accesses through
+an A53-sized L1D/L2 cache simulation. `board_exact/timing/a53_cycles.py` turns
+the profile into Cortex-A53 cycles with the LLVM in-order machine model
+(`llvm-mca -mcpu=cortex-a53`). `throughput.py` adds the FPGA latency of the
+RTL co-simulation, the loop latency of the HLS report and the clocks and
+timing of the hardware build (`hw/cryptolmap.xsa`, `hw/reports/summary.txt`), so
+it needs `scripts/run.sh csynth` in `cryptolmap_hls` and `hw/build.tcl` (or
+`build_all.sh`) to have run.
+
 ## Board-exact model
 
 ```
@@ -138,7 +173,9 @@ What makes the model exact:
   the `Debug` configuration used on the board (and by `sw/build_sw.sh`);
   `-O3` gives the same result (`PS_OPT=-O3` to try).
   `logmap_perm` is compiled with `fp-contract=off`, so no compiler may fuse
-  the multiply and subtract.
+  the multiply and subtract. With mu' = 128, a power of two, a fused
+  multiply-subtract would round the same; with mu' = 127.5, 128.5 or 129 it
+  changes every value of S_1 at `-O2`.
 
 ## MATLAB scripts
 
