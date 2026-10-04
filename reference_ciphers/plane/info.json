@@ -1,0 +1,30 @@
+{
+ "image": "plane",
+ "manuscript_name": "Airplane",
+ "plain_sha256": "dbee6bacf0d0800430ab46c693481ba5a57417c2a497b06f3d353784ed41b5df",
+ "x0_permutation": 0.238375,
+ "x0_diffusion": 0.4316875,
+ "m_perm_register": "0x3fce83126e978d50",
+ "parameters": {
+  "mu_permutation": 128,
+  "mu_diffusion": 256,
+  "dt": 10,
+  "precision": "IEEE-754 double"
+ },
+ "board_exact_equals_reference": true,
+ "cipher_fnv1a32": "0x911dcb6b",
+ "cipher_first_bytes": [
+  195,
+  7,
+  118,
+  47,
+  56,
+  88,
+  43,
+  86
+ ],
+ "rtl_cosimulation": {
+  "keystream_identical": true,
+  "m_perm_identical": true
+ }
+}

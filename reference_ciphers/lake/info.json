@@ -1,0 +1,30 @@
+{
+ "image": "lake",
+ "manuscript_name": "Sailboat",
+ "plain_sha256": "c89639a0c3111b76a62f47db6e7b2e9d931506ce2e2806139603d94f997aad69",
+ "x0_permutation": 0.2164375,
+ "x0_diffusion": 0.3933125,
+ "m_perm_register": "0x3fcbb4395810624e",
+ "parameters": {
+  "mu_permutation": 128,
+  "mu_diffusion": 256,
+  "dt": 10,
+  "precision": "IEEE-754 double"
+ },
+ "board_exact_equals_reference": true,
+ "cipher_fnv1a32": "0xfdf5eccd",
+ "cipher_first_bytes": [
+  215,
+  105,
+  134,
+  196,
+  111,
+  169,
+  93,
+  87
+ ],
+ "rtl_cosimulation": {
+  "keystream_identical": true,
+  "m_perm_identical": true
+ }
+}

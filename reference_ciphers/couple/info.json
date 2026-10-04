@@ -1,0 +1,27 @@
+{
+ "image": "couple",
+ "manuscript_name": "Couple",
+ "plain_sha256": "5587cf06fe0f7d2ae079e4b114b56986d4e5571df29281fa1419f191d60732c7",
+ "x0_permutation": 0.2286875,
+ "x0_diffusion": 0.4390625,
+ "m_perm_register": "0x3fcd45a1cac08313",
+ "parameters": {
+  "mu_permutation": 128,
+  "mu_diffusion": 256,
+  "dt": 10,
+  "precision": "IEEE-754 double"
+ },
+ "board_exact_equals_reference": true,
+ "cipher_fnv1a32": "0xf7206793",
+ "cipher_first_bytes": [
+  75,
+  50,
+  227,
+  95,
+  171,
+  56,
+  229,
+  254
+ ],
+ "rtl_cosimulation": "not available for this image"
+}

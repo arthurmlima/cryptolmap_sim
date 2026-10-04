@@ -1,0 +1,9 @@
+image,keystream_identical,permutation_identical,cipher_identical
+plane,True,True,True
+baboon,True,True,True
+couple,True,True,True
+gray,True,True,True
+lake,True,True,True
+tank,True,True,True
+NPCR/UACI runs (600),,,"591 identical; 9 differ, 9 of them with tied S_1 values"
+key-sensitivity runs (12),,,12 identical Diff values

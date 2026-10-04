@@ -1,0 +1,3 @@
+Airplane: pixel (123,317) 185 -> 186; x0' = 0.2421875, x0'' = 0.453125
+reference: keystream bytes equal to 0: 262144 / 262144, cipher pixels equal to the plain image: 262144 / 262144, cipher entropy 6.7059 (plain 6.7059)
+board    : keystream bytes equal to 0: 262144 / 262144, cipher pixels equal to the plain image: 262142 / 262144, cipher entropy 6.7059 (plain 6.7059)

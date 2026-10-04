@@ -1,0 +1,27 @@
+{
+ "image": "gray",
+ "manuscript_name": "Gray",
+ "plain_sha256": "3bb55848ad71122cf93c3f4f4c0ce86b7a1aad07f93d0f39626e8132809a08a8",
+ "x0_permutation": 0.201625,
+ "x0_diffusion": 0.3971875,
+ "m_perm_register": "0x3fc9ced916872b02",
+ "parameters": {
+  "mu_permutation": 128,
+  "mu_diffusion": 256,
+  "dt": 10,
+  "precision": "IEEE-754 double"
+ },
+ "board_exact_equals_reference": true,
+ "cipher_fnv1a32": "0xe4649dc2",
+ "cipher_first_bytes": [
+  171,
+  71,
+  57,
+  78,
+  181,
+  84,
+  164,
+  152
+ ],
+ "rtl_cosimulation": "not available for this image"
+}
