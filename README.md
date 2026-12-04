@@ -62,7 +62,7 @@ Board model (in addition):
 
 * the superproject checkout (`git clone --recursive`), which provides
   `../cryptolmap_hls` (FPGA kernel) and `../sw/appcpp/src` (ARM code);
-* AMD/Xilinx Vitis HLS (2023.1, or Vitis 2025.2 as tested) for the PL model;
+* AMD/Xilinx Vitis HLS (2023.1, or Vitis 2024.2 / 2025.2 as tested) for the PL model;
 * an `aarch64-none-elf` toolchain and `qemu-aarch64`:
 
   ```bash

@@ -51,10 +51,14 @@ PAPER_MBPS = 3.395
 
 
 def hwh_param(xsa: Path, name: str) -> float:
+    # the XSA holds one .hwh per block design and per IP with its own hand-off file
+    # (Vivado 2024.2: design_1_axi_smc_hpc0_0.hwh comes first): search all of them
     with zipfile.ZipFile(xsa) as z:
-        hwh = next(n for n in z.namelist() if n.endswith(".hwh"))
-        text = z.read(hwh).decode()
-    return float(re.search(rf'NAME="{name}" VALUE="([^"]+)"', text).group(1))
+        for hwh in (n for n in z.namelist() if n.endswith(".hwh")):
+            m = re.search(rf'NAME="{name}" VALUE="([^"]+)"', z.read(hwh).decode())
+            if m:
+                return float(m.group(1))
+    raise KeyError(f"{name} not found in the .hwh files of {xsa}")
 
 
 def cosim_cycles(image: str) -> int | None:

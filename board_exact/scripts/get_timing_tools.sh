@@ -5,7 +5,8 @@
 #                          (the QEMU of get_tools.sh is static and cannot load plugins)
 #   .tools/llvm/           LLVM 18 tools from conda-forge (llvm-mca with the in-order
 #                          Cortex-A53 model; needs LLVM >= 13), installed with micromamba
-# Needs: curl, a C compiler, glib-2.0 development files, python3, ninja.
+# Needs: curl, a C compiler, glib-2.0 development files, python3 (with the tomli
+# package if older than 3.11, for the configure script of QEMU), ninja.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 mkdir -p "$TOOLS/src"
