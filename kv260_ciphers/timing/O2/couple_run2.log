@@ -1,0 +1,18 @@
+0.228688
+
+
+
+******************** This is the time measurement execution report using AxiTimer ******
+Image transmission time: 0.000490 sec
+Hash execution time: 0.003236 sec
+Permutation:                                                             Diffusion(FPGA):
+		   Sequence:   0.033285 sec                                 		    All: 0.076027 sec 
+		   Sort:       0.131553 sec                                		    	******* 
+		   Perm:       0.008588 sec                                		    	******* 
+Maps time execution:                                   		    	        ******* 
+		   Perm:       0.173426 sec                                		    	 0.076027 sec 
+Bitxor time execution: 0.002077 sec                          		    		    ******* 
+Total time execution:  0.179309 sec                          		    		    ******* 
+***********************************************************************************************
+Throughput: 11.695714 Mb/s
+Cipher FNV-1a-32: 0xf7206793  first bytes: 75 50 227 95 171 56 229 254
