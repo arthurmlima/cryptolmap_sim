@@ -43,6 +43,12 @@ fclose(fid);
 
 toimg = @(v) uint8(reshape(v, W, H)');
 
+% MATLAB puts its own libraries (an older libstdc++) first in LD_LIBRARY_PATH
+% and system() passes them on: Crypto++ (libcrypto++.so.8) then fails with
+% "GLIBCXX_3.4.29 not found". Run the build and the models with the system
+% libraries.
+sysenv = 'env -u LD_LIBRARY_PATH';
+
 switch lower(opt.model)
     case 'reference'
         build = fullfile(here, 'build');
@@ -51,13 +57,13 @@ switch lower(opt.model)
         tag = regexprep(delta, '[^0-9A-Za-z]', '_');
         exe = fullfile(build, ['reference_' tag]);
         if ~isfile(exe)
-            cmd = sprintf('"%s" "%s" "%s" -DDIFF_IC_DELTA="%s"', ...
+            cmd = sprintf('%s "%s" "%s" "%s" -DDIFF_IC_DELTA="%s"', sysenv, ...
                 fullfile(here, 'build_reference.sh'), exe, build, delta);
             [st, log] = system(cmd);
             if st ~= 0, error('build failed:\n%s', log); end
         end
         mkdir(fullfile(work, 'Text'));
-        [st, log] = system(sprintf('cd "%s" && "%s" plain.raw', work, exe));
+        [st, log] = system(sprintf('cd "%s" && %s "%s" plain.raw', work, sysenv, exe));
         if st ~= 0, error('reference encryption failed:\n%s', log); end
         rd = @(n) load(fullfile(work, 'Text', [n '.image']));
         out.plain = toimg(rd('plain'));
@@ -68,7 +74,7 @@ switch lower(opt.model)
     case 'board'
         script = fullfile(here, '..', 'board_exact', 'scripts', 'encrypt_board.sh');
         od = fullfile(work, 'out');
-        [st, log] = system(sprintf('"%s" -d %.17g "%s" "%s"', script, opt.DiffIcDelta, raw, od));
+        [st, log] = system(sprintf('%s "%s" -d %.17g "%s" "%s"', sysenv, script, opt.DiffIcDelta, raw, od));
         if st ~= 0, error('board encryption failed:\n%s', log); end
         rdb = @(n, t) fread_all(fullfile(od, n), t);
         out.plain = toimg(rdb('plain.raw', 'uint8'));
